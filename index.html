@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alaa Elden Mohamed · Electrical BIM Engineer</title>
+<meta name="description" content="Alaa Elden Mohamed, Electrical Design BIM Engineer: power, lighting, low current and life safety in Revit for UAE, KSA and Egypt mega projects, plus 45 Revit automation tools.">
+<meta property="og:title" content="Alaa Elden Mohamed · Electrical BIM Engineer">
+<meta property="og:description" content="Alaa Elden Mohamed, Electrical Design BIM Engineer: power, lighting, low current and life safety in Revit for UAE, KSA and Egypt mega projects, plus 45 Revit automation tools.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/khobar.jpg">
+<link rel="icon" href="img/alaa.jpg">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Concept: "Live wire" — the page is energised like a distribution board. Career = a busbar with tap-offs,
+   projects = photo cards, tools = the real Revit windows. Copper amber = live, cool blue = data. */
+:root{
+  --bg:#0B1017; --panel:#121A25; --panel2:#18222F; --line:#243041; --ink:#EDF1F6; --muted:#8E9BAE;
+  --live:#F2A33A; --data:#5AA8FF; --ok:#3FC48A;
+  --f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --f-body:"Inter","Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F2F4F7; --panel:#FFFFFF; --panel2:#F6F8FB; --line:#D9E0E9; --ink:#111924; --muted:#5B697D;
+  --live:#C9780E; --data:#1D6FD8; --ok:#1E9B66; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F2F4F7; --panel:#FFFFFF; --panel2:#F6F8FB; --line:#D9E0E9; --ink:#111924; --muted:#5B697D;
+  --live:#C9780E; --data:#1D6FD8; --ok:#1E9B66; color-scheme:light}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 56px}
+a{color:var(--data);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--live);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:88px}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:.95;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--live)}
+section{display:grid;gap:28px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px 28px;flex-wrap:wrap}
+.head h2{font-size:clamp(46px,7vw,84px);font-weight:800;text-transform:uppercase}
+.head p{color:var(--muted);max-width:44ch}
+
+/* ── HERO ───────────────────────────── */
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(520px,78vh,720px);display:grid;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(6,9,14,.15) 0%,rgba(6,9,14,.35) 45%,rgba(6,9,14,.94) 100%),
+             linear-gradient(90deg,rgba(6,9,14,.7) 0%,rgba(6,9,14,0) 60%)}
+.hero .in{align-self:end;padding:28px 22px;display:grid;gap:14px;color:#fff}
+.hero .in{min-width:0;padding-bottom:96px!important}.ach>*{min-width:0}
+.hero h1{font-size:clamp(50px,13vw,168px);font-weight:800;text-transform:uppercase;line-height:.84}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.hero .role{font-family:var(--f-mono);font-size:clamp(13px,1.6vw,15px);letter-spacing:.14em;text-transform:uppercase;color:#FFD08F}
+.hero .lead{max-width:56ch;color:#DCE4EE;font-size:16.5px}
+.hero .cap{position:absolute;top:18px;right:18px;font-family:var(--f-mono);font-size:11px;color:#E6ECF4;background:rgba(6,9,14,.55);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px}
+.wire{height:3px;width:min(520px,80%);background:linear-gradient(90deg,var(--live),#FFE3B3 40%,var(--live));border-radius:3px;position:relative;overflow:hidden}
+.wire::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);width:30%;transform:translateX(-120%)}
+@media (prefers-reduced-motion:no-preference){.wire::after{animation:pulse 2.6s ease-in-out infinite}}
+@keyframes pulse{to{transform:translateX(420%)}}
+@media (min-width:760px){.hero .in{padding:52px 52px}}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-60px;position:relative;z-index:2;padding-inline:12px}
+@media (min-width:820px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:40px}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;gap:4px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.stat b{font-family:var(--f-display);font-size:52px;font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.stat b em{font-style:normal;color:var(--live)}
+.stat span{font-size:13.5px;color:var(--muted)}
+
+/* ── CAREER BUSBAR ──────────────────── */
+.busbar{position:relative;padding-top:8px}
+.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,#B4651B,var(--live) 50%,#FFD08F);box-shadow:0 0 22px rgba(242,163,58,.35)}
+.taps{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:860px){.taps{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.tap{position:relative;padding:34px 0 0 0;display:grid;gap:4px}
+.tap::before{content:"";position:absolute;top:0;left:18px;width:2px;height:26px;background:var(--live)}
+.tap::after{content:"";position:absolute;top:22px;left:13px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--live)}
+.tap .yr{font-family:var(--f-mono);font-size:12.5px;color:var(--live);padding-left:38px;margin-top:-12px}
+.tap h3{font-size:30px;font-weight:700;padding-left:0;margin-top:10px}
+.tap p{font-size:14px;color:var(--muted)}
+.tap .rt{font-family:var(--f-mono);font-size:11.5px;color:var(--data);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:859px){.taps{border-left:2px solid var(--live);margin-left:18px;margin-top:-10px}.tap{padding:22px 0 8px 26px}.tap::before{display:none}.tap::after{left:-8px;top:24px}.tap .yr{padding-left:0;margin-top:0}.bar{display:none}}
+
+/* ── PROJECTS ───────────────────────── */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:500 14px var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:8px 16px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--live);border-color:var(--live);color:#1A1206}
+.filters button b{font-family:var(--f-mono);font-weight:500;opacity:.7;margin-left:6px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .w2{grid-column:span 2}}
+.card{position:relative;border-radius:16px;overflow:hidden;min-height:310px;display:grid;isolation:isolate;text-decoration:none;color:#fff;background:#111}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,8,13,.94) 0%,rgba(5,8,13,.5) 42%,rgba(5,8,13,0) 72%)}
+.card .in{align-self:end;padding:18px 20px;display:grid;gap:5px}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.card .tags span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:3px 8px;border-radius:999px}
+.card .tags span.c{background:rgba(242,163,58,.92);color:#1A1206;font-weight:600}
+.card h3{font-size:36px;font-weight:700;text-transform:uppercase}
+.card .n{font-size:14.5px;color:#D3DEEC}
+.card .n b{color:#FFC978;font-weight:600}
+.card .go{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:15px;opacity:0;transition:opacity .25s}
+.card.w2{min-height:380px}.card.w2 h3{font-size:48px}
+@media (prefers-reduced-motion:no-preference){.card:hover img{transform:scale(1.05)}}
+.card:hover .go,.card:focus-visible .go{opacity:1}
+.card[hidden]{display:none}
+.also{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:14.5px;color:var(--muted)}
+.also b{color:var(--ink);font-weight:600}
+
+/* ── ACHIEVEMENT ────────────────────── */
+.ach{display:grid;gap:28px;background:linear-gradient(135deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:22px;padding:26px 22px;overflow:hidden}
+@media (min-width:940px){.ach{grid-template-columns:.95fr 1.05fr;align-items:center;padding:44px 48px}}
+.ach h2{font-size:clamp(44px,6vw,72px);font-weight:800;text-transform:uppercase}
+.ach .d{color:var(--muted)}
+.ba{display:flex;align-items:end;gap:16px;flex-wrap:wrap}
+.ba div{display:grid}
+.ba b{font-family:var(--f-display);font-size:clamp(54px,8vw,96px);font-weight:800;line-height:.85}
+.ba .was b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:rgba(242,163,58,.7)}
+.ba .now b{color:var(--live)}
+.ba span{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.stamp{display:inline-flex;gap:10px;align-items:center;font-size:14px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;width:fit-content}
+.stamp::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+/* excel-like schedule */
+.xl{background:#FFFFFF;color:#1F2937;border-radius:10px;overflow:hidden;font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:12px;box-shadow:0 24px 50px rgba(0,0,0,.35);min-width:0}
+.xl .tb{background:#1E7145;color:#fff;padding:7px 12px;font-size:12px;display:flex;justify-content:space-between}
+.xl .scroll{overflow-x:auto}
+.xl table{border-collapse:collapse;width:100%;min-width:520px}
+.xl th,.xl td{border:1px solid #D7DCE2;padding:5px 8px;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.xl th{background:#EEF3F0;font-weight:600;color:#14532D}
+.xl td.r{text-align:right}
+.xl .okc{color:#15803D;font-weight:600}
+.xl tfoot td{background:#F6F8F7;font-weight:600}
+.xl .note{padding:6px 12px;color:#6B7280;font-size:11px;background:#FAFAFA}
+
+/* ── TOOLS ──────────────────────────── */
+.tools{display:grid;gap:18px}
+@media (min-width:960px){.tools{grid-template-columns:300px minmax(0,1fr);align-items:start}}
+.tools>*{min-width:0}
+.tablist{display:grid;gap:8px}
+@media (max-width:959px){.tablist{grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);overflow-x:auto;padding-bottom:6px}}
+.tablist button{all:unset;cursor:pointer;display:grid;gap:3px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.tablist button[aria-selected="true"]{border-color:var(--live);background:linear-gradient(90deg,rgba(242,163,58,.16),var(--panel) 70%)}
+.tablist .tn{font-family:var(--f-display);font-size:26px;font-weight:700;text-transform:uppercase;line-height:1}
+.tablist .ts{font-size:13px;color:var(--muted)}
+.tablist .flag{font-family:var(--f-mono);font-size:10.5px;color:var(--live);letter-spacing:.1em;text-transform:uppercase}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:14px;min-width:0}
+.stage .cap{display:grid;gap:6px;padding:4px 6px}
+.stage .cap h3{font-size:40px;font-weight:800;text-transform:uppercase}
+.stage .cap p{color:var(--muted);font-size:15px;max-width:70ch}
+.stage .cap ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.stage .cap li{font-family:var(--f-mono);font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(90,168,255,.12);color:var(--data)}
+.panelv[hidden]{display:none}
+.stage>*,.panelv>*{min-width:0}.panelv{display:grid;gap:14px}
+
+/* Revit-like chrome (always light, like the real app) */
+.rvt{background:#F3F3F3;color:#1B1B1B;border-radius:10px;overflow:hidden;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:12px;border:1px solid #C9CDD2;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.rvt .title{background:#2B3A4A;color:#E8EEF5;padding:6px 10px;display:flex;justify-content:space-between;font-size:11.5px}
+.rvt .tabs{display:flex;gap:2px;background:#E4E7EB;padding:4px 6px 0;border-bottom:1px solid #C9CDD2;overflow-x:auto}
+.rvt .tabs span{padding:5px 10px;border-radius:4px 4px 0 0;white-space:nowrap;color:#3A4250}
+.rvt .tabs span.on{background:#F7F7F7;border:1px solid #C9CDD2;border-bottom-color:#F7F7F7;color:#000;font-weight:600}
+.rvt .ribbon{display:flex;gap:4px;padding:8px;background:#F7F7F7;border-bottom:1px solid #D4D8DD;overflow-x:auto}
+.rvt .rb{display:grid;justify-items:center;gap:4px;min-width:74px;padding:4px 6px;border-radius:4px;text-align:center;font-size:11px;line-height:1.15}
+.rvt .rb.hot{background:#FFE7C7;outline:1px solid #F0B46A}
+.rvt .rb i{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;font-style:normal;font-weight:700;color:#fff;font-size:13px}
+.rvt .grp{font-size:10.5px;color:#6A7280;text-align:center;border-top:1px solid #DDE1E6;padding:3px;background:#F2F3F5}
+.rvt .work{display:grid;gap:0;background:#FFFFFF}
+@media (min-width:720px){.rvt .work.split{grid-template-columns:minmax(0,1fr) 260px}}
+.rvt .canvas{background:#FFFFFF;position:relative;min-height:300px}
+.rvt .canvas svg{width:100%;height:100%;display:block}
+.rvt .side{background:#F0F0F0;border-left:1px solid #D4D8DD;padding:12px;display:grid;gap:10px;align-content:start}
+.rvt .status{background:#E9ECEF;border-top:1px solid #D4D8DD;padding:5px 10px;font-size:11px;color:#3A4250;display:flex;gap:10px;flex-wrap:wrap}
+.rvt kbd{font-family:"Segoe UI",Arial;font-size:10.5px;border:1px solid #9AA3AE;border-bottom-width:2px;border-radius:3px;padding:0 5px;background:#fff}
+.fld{display:grid;gap:3px}
+.fld label{font-size:11px;color:#4B5563}
+.inp{background:#fff;border:1px solid #AEB6BF;padding:4px 7px;border-radius:2px;font-size:12px;display:flex;justify-content:space-between}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt span{display:flex;align-items:center;gap:5px}
+.opt span::before{content:"";width:11px;height:11px;border-radius:50%;border:1px solid #6B7280;background:#fff}
+.opt span.on::before{background:radial-gradient(#1D6FD8 45%,#fff 50%)}
+.chk{display:flex;align-items:center;gap:6px}
+.chk::before{content:"";width:11px;height:11px;border:1px solid #6B7280;background:#fff;border-radius:2px}
+.chk.on::before{background:#1D6FD8;border-color:#1D6FD8;box-shadow:inset 0 0 0 2px #fff}
+.btns{display:flex;gap:6px;justify-content:flex-end}
+.btn{border:1px solid #9AA3AE;background:#E9ECEF;border-radius:3px;padding:4px 14px;font-size:12px}
+.btn.pri{background:#1D6FD8;color:#fff;border-color:#1D6FD8}
+.sec{font-weight:600;font-size:11.5px;color:#1F2937;border-bottom:1px solid #D4D8DD;padding-bottom:3px}
+.dori{width:100%;border-collapse:collapse;font-size:11.5px}
+.dori td{padding:3px 4px;border-bottom:1px solid #E1E4E8}
+.dori td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.views{background:#fff;border:1px solid #AEB6BF;max-height:150px;overflow:hidden}
+.views div{padding:3px 7px;display:flex;gap:6px;align-items:center;border-bottom:1px solid #F0F1F3}
+.views div.sel{background:#DCEBFF}
+
+/* skills + contact title block */
+.tblock{display:grid;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+@media (min-width:880px){.tblock{grid-template-columns:1.3fr 1fr 1fr}}
+.tblock>div{padding:22px 24px;display:grid;gap:10px;align-content:start;border-bottom:1px solid var(--line)}
+@media (min-width:880px){.tblock>div{border-bottom:0;border-right:1px solid var(--line)}.tblock>div:last-child{border-right:0}}
+.tblock h2{font-size:48px;font-weight:800;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.chips span.loc{border-color:var(--live);color:var(--live)}
+.tblock .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mail{font-family:var(--f-mono);font-size:15px;user-select:all;word-break:break-all}
+.fine{font-size:12px;color:var(--muted);text-align:center;max-width:80ch;margin:0 auto}
+
+/* ── HERO v4: person first, projects as proof ── */
+.hero2{display:grid;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+@media (min-width:900px){.hero2{grid-template-columns:1.05fr .95fr;min-height:560px}}
+.hero2 .hl{padding:28px 22px;display:grid;gap:18px;align-content:center;min-width:0}
+@media (min-width:760px){.hero2 .hl{padding:52px 48px}}
+.who{display:flex;gap:16px;align-items:center}
+.face{width:92px;height:92px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--live);flex:none}
+.who .role{display:block;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--live)}
+.who .loc{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-top:4px}
+.who .loc::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);flex:none}
+.hero2 h1{font-size:clamp(52px,7.4vw,96px);font-weight:800;text-transform:uppercase;line-height:.88}
+.hero2 .lead{font-size:17px;max-width:54ch;color:var(--ink)}
+.hero2 .lead b{color:var(--live);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel2)}
+.cta a.pri{background:var(--live);border-color:var(--live);color:#1A1206}
+.cta a:hover{border-color:var(--live)}
+.codes{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.codes span{border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.show{position:relative;min-height:340px;background:#0B0F14;isolation:isolate}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.show img.on{opacity:1}
+.show::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,8,13,.9),rgba(5,8,13,0) 55%);z-index:1;pointer-events:none}
+.show figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;color:#fff;display:grid;gap:3px}
+.show figcaption small{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#FFD08F}
+.show figcaption b{font-family:var(--f-display);font-size:30px;font-weight:700;text-transform:uppercase;line-height:1}
+.show figcaption span{font-size:13.5px;color:#D3DEEC}
+.dots{display:flex;gap:6px;margin-top:8px}
+.dots button{all:unset;cursor:pointer;width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}
+.dots button[aria-current="true"]{background:#FFC978}
+.stats2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (min-width:820px){.stats2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stats2 .stat{box-shadow:none}
+.card .sc{font-size:13px;color:#FFE2B8;border-top:1px solid rgba(255,255,255,.18);padding-top:7px;margin-top:4px}
+.card .sc::before{content:"My scope · ";font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#FFC978}
+.head h2.sm{font-size:clamp(38px,5vw,60px)}
+.dl{display:inline-flex;gap:8px;align-items:center;width:fit-content;padding:10px 16px;border-radius:10px;background:var(--live);color:#1A1206;font-weight:600;text-decoration:none}
+</style>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div style="display:grid">
+<header class="hero2">
+  <div class="hl">
+    <div class="who">
+      <img class="face" src="img/alaa.jpg" alt="Portrait of Alaa Elden Mohamed">
+      <div><span class="role">Electrical Design BIM Engineer</span><span class="loc">Cairo, Egypt · open to Qatar, UAE, KSA and remote</span></div>
+    </div>
+    <h1>Alaa Elden Mohamed</h1>
+    <p class="lead">I design and model electrical systems for <b>mega projects</b>: power, lighting, low current and life safety, delivered in Revit and coordinated across disciplines. I also build automation that turns <b>weeks of manual work into minutes</b>.</p>
+    <div class="codes" aria-label="Codes I design to"><span>DEWA</span><span>UAE Civil Defense</span><span>SBC</span><span>NFPA</span><span>NEC</span></div>
+    <div class="cta">
+      <a class="pri" href="cv/Alaa-Elden-Mohamed-CV.pdf" target="_blank" rel="noopener" data-cv>↓ Download CV</a>
+      <a href="mailto:eldenalaa855@gmail.com">Email me</a>
+      <a href="https://www.linkedin.com/in/alaa-elden-mohamed" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+  <figure class="show" style="margin:0" aria-roledescription="slideshow" aria-label="Featured projects">
+    <img class="on" src="img/khobar.jpg" alt="Al Khobar Water Tower Island" data-t="Al Khobar Water Tower" data-k="KSA · Consultancy Group" data-s="Electrical BIM model for an iconic landmark">
+    <img src="img/venice.jpg" alt="Azizi Venice lagoon community" data-t="Azizi Venice" data-k="UAE · Azizi Developments" data-s="Electrical BIM models for towers AV15, AV16, AV19">
+    <img src="img/mos.jpg" alt="Imam University sports facilities" data-t="Ministry of Sports" data-k="KSA · Consultancy Group" data-s="Electrical &amp; low-current design, governmental">
+    <img src="img/milan.jpg" alt="Azizi Milan master plan" data-t="Azizi Milan" data-k="UAE · Azizi Developments" data-s="Electrical BIM models for towers AM18, AM20, AM53">
+    <figcaption><small id="sk">KSA · Consultancy Group</small><b id="st">Al Khobar Water Tower</b><span id="ss">Electrical BIM model for an iconic landmark</span>
+      <div class="dots" id="dots"></div></figcaption>
+  </figure>
+</header>
+<div class="stats2">
+  <div class="stat"><b>5<em>+</em></b><span>years in electrical design &amp; site work</span></div>
+  <div class="stat"><b>30<em>+</em></b><span>projects across UAE, KSA and Egypt</span></div>
+  <div class="stat"><b>30<em>min</em></b><span>panel schedules that used to take weeks</span></div>
+  <div class="stat"><b>1,035<em>+</em></b><span>engineers trained in my courses</span></div>
+</div>
+</div>
+
+<!-- CAREER BUSBAR -->
+<section aria-labelledby="career">
+  <div class="head">
+    <div style="display:grid;gap:10px"><span class="eyebrow">Career · drawn as a busbar</span><h2 id="career">Experience</h2></div>
+    <p>Site engineering first, then consultancy design, then BIM on the consultant and developer side across three markets.</p>
+  </div>
+  <div class="busbar">
+    <div class="bar" aria-hidden="true"></div>
+    <div class="taps">
+      <div class="tap"><span class="yr">2019 – 2020</span><h3>RME</h3><span class="rt">Site engineer</span><p>Eastown District, New Cairo</p></div>
+      <div class="tap"><span class="yr">2020</span><h3>Siemens</h3><span class="rt">Site engineer</span><p>SECON Nile Towers, Cairo</p></div>
+      <div class="tap"><span class="yr">2020 – 2024</span><h3>ECB</h3><span class="rt">Electrical design engineer</span><p>Mines, factories, banks, New Capital</p></div>
+      <div class="tap"><span class="yr">2024 – 2025</span><h3>CG · KSA</h3><span class="rt">Design BIM engineer</span><p>Landmarks and Ministry of Sports</p></div>
+      <div class="tap"><span class="yr">2025 – now</span><h3>Azizi · UAE</h3><span class="rt">Design BIM engineer</span><p>Mega communities in Dubai &amp; Sharjah</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section aria-labelledby="proj">
+  <div class="head">
+    <div style="display:grid;gap:10px"><span class="eyebrow">Selected work</span><h2 id="proj">Projects</h2></div>
+    <div class="filters" role="group" aria-label="Filter projects by country">
+      <button type="button" data-f="all" aria-pressed="true">All<b>12</b></button>
+      <button type="button" data-f="uae" aria-pressed="false">UAE<b>3</b></button>
+      <button type="button" data-f="ksa" aria-pressed="false">KSA<b>3</b></button>
+      <button type="button" data-f="egy" aria-pressed="false">Egypt<b>6</b></button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <a class="card w2" data-c="ksa" href="https://cg.com.sa/projects/al-khobar-tower" target="_blank" rel="noopener">
+      <img src="img/khobar.jpg" alt="Al Khobar Water Tower Island render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">KSA</span><span>CG</span><span>Iconic landmark</span></div>
+        <h3>Al Khobar Water Tower</h3><p class="n"><b>21,000 m²</b> mixed-use waterfront island</p><p class="sc">Electrical BIM model · power &amp; lighting · low current · clash detection</p></div></a>
+    <a class="card" data-c="ksa" href="https://cg.com.sa/projects/al-nakheel-mixed-used-development-copy" target="_blank" rel="noopener">
+      <img src="img/mos.jpg" alt="Imam University stadium render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">KSA</span><span>CG</span><span>Governmental</span></div>
+        <h3>Ministry of Sports</h3><p class="n">Imam Mohammad Ibn Saud University sports facilities</p><p class="sc">Electrical BIM model · low current · SBC &amp; NFPA compliance</p></div></a>
+    <a class="card" data-c="uae" href="https://www.azizidevelopments.com/press/azizi-developments-azizi-venice-reaches-36-construction-milestone" target="_blank" rel="noopener">
+      <img src="img/venice.jpg" alt="Azizi Venice lagoon aerial"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">UAE</span><span>Azizi</span></div>
+        <h3>Azizi Venice</h3><p class="n">Towers <b>AV15 · AV16 · AV19</b> · Dubai South</p><p class="sc">Electrical BIM models · DEWA &amp; Civil Defense compliance · panel schedules</p></div></a>
+    <a class="card w2" data-c="uae" href="https://www.azizidevelopments.com/press/azizi-developments-unveils-azizi-milan-the-new-fashion-capital-of-the-middle" target="_blank" rel="noopener">
+      <img src="img/milan.jpg" alt="Azizi Milan master plan aerial"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">UAE</span><span>Azizi</span><span>Master plan</span></div>
+        <h3>Azizi Milan</h3><p class="n">Towers <b>AM18 · AM20 · AM53</b> in a <b>US$20bn</b> community</p><p class="sc">Electrical BIM models · design calculations · DEWA compliance · QTO</p></div></a>
+    <a class="card w2" data-c="egy" href="https://www.anglogoldashanti.com/portfolio/africa/" target="_blank" rel="noopener">
+      <img src="img/sukari.jpg" alt="Sukari gold mine processing plant at dusk"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>ECB</span><span>Mining</span></div>
+        <h3>Sukari Gold Mines</h3><p class="n"><b>Egypt's largest gold mine</b> · electrical design &amp; site survey</p><p class="sc">Electrical design · site survey</p></div></a>
+    <a class="card" data-c="uae" href="https://meconstructionnews.com/69033/azizi-launches-us-8-2bn-master-planned-community-in-sharjah" target="_blank" rel="noopener">
+      <img src="img/florence.jpg" alt="Azizi Florence aerial"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">UAE</span><span>Azizi</span><span>Infrastructure</span></div>
+        <h3>Azizi Florence</h3><p class="n"><b>AED 30bn</b> mega development · Sharjah</p><p class="sc">Infrastructure electrical design</p></div></a>
+    <a class="card" data-c="egy" href="https://www.just-style.com/news/paradise-textile-egypt-facility/" target="_blank" rel="noopener">
+      <img src="img/paradise.jpg" alt="Paradise Textiles mill rendering"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>ECB</span><span>Industrial</span></div>
+        <h3>Paradise Textiles</h3><p class="n">Integrated fabric mill · Amreya Free Zone, Alexandria</p><p class="sc">Electrical design for the spinning &amp; weaving factory</p></div></a>
+    <a class="card" data-c="ksa" href="https://cg.com.sa/projects/hive-co-living" target="_blank" rel="noopener">
+      <img src="img/koliv.jpg" alt="Koliv hotel render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">KSA</span><span>CG</span><span>Hospitality</span></div>
+        <h3>Koliv Hotel</h3><p class="n">Hotel / co-living · Riyadh</p><p class="sc">Electrical BIM model · low current</p></div></a>
+    <a class="card" data-c="egy" href="https://ecb-consulting.com/projects/capital-heights-2/" target="_blank" rel="noopener">
+      <img src="img/capital-heights.jpg" alt="Capital Heights render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>ECB</span><span>New Capital</span></div>
+        <h3>Capital Heights</h3><p class="n"><b>250,000 m²</b> residential + club + hub</p><p class="sc">Electrical design, Capital Heights 1 &amp; 2</p></div></a>
+    <a class="card" data-c="egy" href="https://enr.com/articles/60036-award-of-merit-residential-hospitality-secon-nile-towers" target="_blank" rel="noopener">
+      <img src="img/nile.jpg" alt="SECON Nile Towers with Hilton entrance"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>Siemens</span><span>ENR award</span></div>
+        <h3>Nile Towers</h3><p class="n"><b>105,000 m²</b> · Hilton + residences</p><p class="sc">Electrical site engineering · MEP installation</p></div></a>
+    <a class="card" data-c="egy" href="https://ecb-consulting.com/projects/jura-el-galala/" target="_blank" rel="noopener">
+      <img src="img/jura.jpg" alt="Jura hotel entrance render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>ECB</span><span>Hospitality</span></div>
+        <h3>Jura Hotel</h3><p class="n">El Galala · full design</p><p class="sc">Electrical design</p></div></a>
+    <a class="card" data-c="egy" href="https://invest-gate.me/news/sodic-awards-egp-1-7-bn-deals-to-construct-ednc/" target="_blank" rel="noopener">
+      <img src="img/eastown.jpg" alt="Eastown District offices render"><span class="go" aria-hidden="true">↗</span>
+      <div class="in"><div class="tags"><span class="c">Egypt</span><span>RME</span><span>Commercial</span></div>
+        <h3>Eastown District</h3><p class="n"><b>85,000 m²</b> office &amp; retail · New Cairo</p><p class="sc">Electrical site engineering</p></div></a>
+  </div>
+  <p class="also"><b>Also delivered:</b> DJAZ 038 &amp; JDF07 towers and DHCC Offices (UAE) · Ghana Mini Grids · Port Said Cement Terminal · Roshn Farm (KSA) · Helio Hub · Al-Azhar Academy · National Bank of Egypt &amp; Banque Misr branches</p>
+</section>
+
+<!-- ACHIEVEMENT -->
+<section class="ach" aria-labelledby="ach">
+  <div style="display:grid;gap:16px">
+    <span class="eyebrow">Key achievement · Studio360 by Azizi</span>
+    <h2 id="ach">Panel schedules on autopilot</h2>
+    <p class="d">An Excel &amp; VBA engine aligned with DEWA requirements. Enter the loads; it selects breakers, sizes cables, checks short-circuit and voltage drop, and cascades loads up through busbars and boards.</p>
+    <div class="ba">
+      <div class="was"><b>Weeks</b><span>by hand</span></div>
+      <div class="now"><b>30 min</b><span>with the tool</span></div>
+    </div>
+    <span class="stamp">Recognized in a company-wide announcement</span>
+  </div>
+  <div class="xl" role="img" aria-label="Recreated example of the panel schedule output">
+    <div class="tb"><span>SMDB-04 · Panel Schedule</span><span>DEWA ✓</span></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Cct</th><th>Description</th><th>Load kW</th><th>Breaker</th><th>Cable</th><th>VD %</th><th>Check</th></tr></thead>
+      <tbody>
+        <tr><td>L1</td><td>Lighting · Lobby</td><td class="r">2.4</td><td>MCB 16A</td><td>2.5 mm²</td><td class="r">1.1</td><td class="okc">OK</td></tr>
+        <tr><td>P1</td><td>Power · Corridor</td><td class="r">3.0</td><td>MCB 20A</td><td>4 mm²</td><td class="r">1.6</td><td class="okc">OK</td></tr>
+        <tr><td>AC1</td><td>FCU-01..04</td><td class="r">6.8</td><td>MCB 32A</td><td>6 mm²</td><td class="r">2.0</td><td class="okc">OK</td></tr>
+        <tr><td>EV1</td><td>EV charger</td><td class="r">7.4</td><td>RCBO 40A</td><td>10 mm²</td><td class="r">2.3</td><td class="okc">OK</td></tr>
+        <tr><td>SP</td><td>Spare</td><td class="r">–</td><td>MCB 20A</td><td>–</td><td class="r">–</td><td>–</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="2">Connected load → cascaded to MDB</td><td class="r">19.6</td><td colspan="2">Incomer MCCB 63A</td><td class="r">2.3</td><td class="okc">PASS</td></tr></tfoot>
+    </table></div>
+    <div class="note">Illustrative example of the output format. Values are not from a live project.</div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<style>
+.ribs{display:grid;gap:10px}
+.rib{margin:0;display:grid;gap:6px;min-width:0}
+.rib .sc{overflow-x:auto;border-radius:10px;border:1px solid var(--line);background:#3B4453}
+.rib img{display:block;max-width:none;height:84px;width:auto}
+.rib figcaption{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.rib figcaption b{color:var(--live);font-weight:600}
+.shots{display:grid;gap:14px}
+@media (min-width:760px){.shots.two{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:start}}
+.shot{margin:0;display:grid;gap:8px;min-width:0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);box-shadow:0 16px 36px rgba(0,0,0,.28);background:#fff}
+.shot figcaption{font-size:13.5px;color:var(--muted)}
+.shot figcaption b{color:var(--ink);font-weight:600}
+.real{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:2px 8px;width:fit-content}
+.man{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--data);border:1px solid var(--data);border-radius:999px;padding:2px 8px;width:fit-content}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pages a{display:grid;gap:6px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600}
+.pages img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.dls{display:flex;gap:10px;flex-wrap:wrap}
+.dl.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+.more{display:grid;gap:10px}
+@media (min-width:700px){.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.more div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.more b{font-family:var(--f-display);font-size:22px;font-weight:700;text-transform:uppercase;line-height:1}
+.more span{font-size:13.5px;color:var(--muted)}
+.more i{font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--live)}
+</style>
+<section aria-labelledby="tools">
+  <div class="head">
+    <div style="display:grid;gap:10px"><span class="eyebrow">Extra skill · Revit API · C#</span><h2 id="tools" class="sm">Automation I bring</h2></div>
+    <p><b style="color:var(--live)">45 tools in 3 add-in suites</b>, built in C# on the Revit API and used on live projects. The ribbons and tool windows below are real screenshots from Revit 2024.</p>
+  </div>
+
+  <div class="ribs">
+    <figure class="rib"><div class="sc"><img src="tools/ribbon-alaa-eldin-tools.png" alt="Alaa Eldin Tools ribbon in Revit: data, views, annotation, lighting and fire alarm wiring, DEWA, QA and coordination tools"></div><figcaption><b>Alaa Eldin Tools</b> · 24 tools · electrical, fire alarm, DEWA, QA</figcaption></figure>
+    <figure class="rib"><div class="sc"><img src="tools/ribbon-aet-landscape.png" alt="AET Landscape ribbon in Revit: planting, ground and planting documentation panels"></div><figcaption><b>AET Landscape</b> · 13 tools · Civil 3D terrain to planting BOQ</figcaption></figure>
+    <figure class="rib"><div class="sc"><img src="tools/ribbon-sheetrik.png" alt="SheeTrik ribbon in Revit: grid alignment, crop, view titles, view generation, sheet composer and export"></div><figcaption><b>SheeTrik</b> · 8 tools · views and sheets at scale</figcaption></figure>
+  </div>
+
+  <div class="tools">
+    <div class="tablist" role="tablist" aria-label="Tool suites">
+      <button role="tab" id="t-sheetrik" aria-controls="p-sheetrik" aria-selected="true"><span class="flag">Flagship · all disciplines</span><span class="tn">SheeTrik</span><span class="ts">Hundreds of views and sheets in one run</span></button>
+      <button role="tab" id="t-aet" aria-controls="p-aet" aria-selected="false" tabindex="-1"><span class="flag">Landscape · Civil 3D</span><span class="tn">AET Landscape</span><span class="ts">Terrain to planting BOQ, inside Revit</span></button>
+      <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false" tabindex="-1"><span class="flag">Electrical · low current</span><span class="tn">Alaa Eldin Tools</span><span class="ts">Wiring, DEWA, QA and more</span></button>
+    </div>
+
+    <div class="stage">
+      <div class="panelv" id="p-sheetrik" role="tabpanel" aria-labelledby="t-sheetrik">
+        <div class="shots two">
+          <figure class="shot"><span class="real">Real screenshot · Revit 2024</span><img src="tools/sheetrik-smart-view-generator.png" alt="Smart View Generator window: 3 systems, 46 levels, 2 parts per level, naming template and view range, set to generate 552 views"><figcaption><b>Smart View Generator</b> · 3 systems × 46 levels = <b>552 views</b> named, cropped and set up in one click.</figcaption></figure>
+          <figure class="shot"><span class="real">Real screenshot · Revit 2024</span><img src="tools/sheetrik-sheet-composer.png" alt="Sheet Composer window listing 308 views and 162 sheets, with unplaced views on the left, empty sheets on the right and an Auto-Sheet button"><figcaption><b>Sheet Composer</b> · 308 views, 162 sheets: finds what is unplaced and drops it on the right sheet, or Auto-Sheets them all.</figcaption></figure>
+        </div>
+        <div class="cap"><h3>SheeTrik</h3>
+          <p>The sheet and view production that eats days before every submission: generate views per system and level, compose sheets, align grids, centre crops, match view titles and export. A licensed commercial product.</p>
+          <ul><li>Smart View Gen</li><li>Sheet Composer</li><li>Align Grids</li><li>Center Crop</li><li>Match Title Positions</li><li>ProSheets Export</li></ul></div>
+      </div>
+
+      <div class="panelv" id="p-aet" role="tabpanel" aria-labelledby="t-aet" hidden>
+        <span class="man">Pages from the user manual</span>
+        <div class="pages">
+          <a href="tools/aet-manual-plant-by-area.jpg" target="_blank" rel="noopener"><img src="tools/aet-manual-plant-by-area.jpg" alt="Manual page: Plant by Area" loading="lazy">Plant by Area</a>
+          <a href="tools/aet-manual-plant-along-line.jpg" target="_blank" rel="noopener"><img src="tools/aet-manual-plant-along-line.jpg" alt="Manual page: Plant along Line" loading="lazy">Plant along Line</a>
+          <a href="tools/aet-manual-shape-floor-to-ground.jpg" target="_blank" rel="noopener"><img src="tools/aet-manual-shape-floor-to-ground.jpg" alt="Manual page: Shape Floor to Ground" loading="lazy">Shape Floor to Ground</a>
+          <a href="tools/aet-manual-align-to-ground.jpg" target="_blank" rel="noopener"><img src="tools/aet-manual-align-to-ground.jpg" alt="Manual page: Align to Ground" loading="lazy">Align to Ground</a>
+        </div>
+        <div class="cap"><h3>AET Landscape</h3>
+          <p>One add-in that takes a landscape model from the Civil 3D surface to the planting BOQ: import the terrain, shape paving and grass to it, place planting by area or along a line, then label, renumber and schedule. Tested on a real Civil 3D grading surface of 13,918 points with no manual point editing.</p>
+          <ul><li>External Civil Data</li><li>Shape Floor to Ground</li><li>Plant by Area</li><li>Plant along Line</li><li>Terrain Analysis</li><li>Planting BOQ</li></ul></div>
+        <div class="dls">
+          <a class="dl" href="docs/AET-Landscape-Overview.pdf" target="_blank" rel="noopener" data-file="AET-Landscape-Overview.pdf">↓ Overview (PDF)</a>
+          <a class="dl ghost" href="docs/AET-Landscape-Tool-by-Tool.pdf" target="_blank" rel="noopener" data-file="AET-Landscape-Tool-by-Tool.pdf">↓ Tool-by-tool manual (PDF)</a>
+        </div>
+      </div>
+
+      <div class="panelv" id="p-more" role="tabpanel" aria-labelledby="t-more" hidden>
+        <div class="more">
+          <div><i>Fire alarm</i><b>FA Auto Wire</b><span>Chains every detector in a zone into one SLC loop with no crossings; Pick Wire steers each elbow live.</span></div>
+          <div><i>Lighting</i><b>Lighting Auto Wire</b><span>Wires lighting fixtures automatically, following a work axis for rotated buildings.</span></div>
+          <div><i>DEWA</i><b>Load Schedule · Sizing &amp; Rules</b><span>DEWA load schedules and breaker and cable sizing checked against the rules.</span></div>
+          <div><i>Annotation</i><b>Wire Break · Auto Fillet</b><span>Clean break marks at every crossing and filleted wires, so plans read in black and white.</span></div>
+          <div><i>Views</i><b>View Range 3D · Smart View Range</b><span>See and set view ranges in 3D instead of guessing cut planes.</span></div>
+          <div><i>QA · coordination</i><b>Floor Clearance · Smart Link Monitor</b><span>QA checks on clearances and linked models before coordination meetings.</span></div>
+          <div><i>CAD</i><b>CAD → Family Mapper</b><span>Turns CAD blocks into placed Revit families by mapping.</span></div>
+          <div><i>CCTV</i><b>SmartCCTV</b><span>Vendor-agnostic camera coverage design with DORI zones, on its own ribbon tab.</span></div>
+        </div>
+        <div class="cap"><h3>Alaa Eldin Tools</h3>
+          <p>The everyday electrical and low-current toolkit: 24 tools on one tab, shown in the ribbon above. Window screenshots for each tool are on the way.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TITLE BLOCK: SKILLS + CONTACT -->
+<section class="tblock" aria-labelledby="contact">
+  <div>
+    <span class="k">Codes · local, then international</span>
+    <div class="chips"><span class="loc">DEWA</span><span class="loc">UAE Civil Defense</span><span class="loc">SBC</span><span>NFPA 70 / 72</span><span>NEC</span></div>
+    <span class="k" style="margin-top:6px">Software</span>
+    <div class="chips"><span>Revit</span><span>AutoCAD</span><span>Navisworks</span><span>DIALux evo</span><span>ETAP</span><span>Excel / VBA</span><span>C# · Revit API</span></div>
+  </div>
+  <div>
+    <span class="k">Education</span>
+    <p>B.Sc. Electrical Power &amp; Machines<br><span style="color:var(--muted)">Helwan University · 2023</span></p>
+    <span class="k" style="margin-top:6px">Languages</span>
+    <p>Arabic (native) · English (B2)</p>
+  </div>
+  <div>
+    <h2 id="contact">Let's talk</h2>
+    <span class="mail">eldenalaa855@gmail.com</span>
+    <a href="https://www.linkedin.com/in/alaa-elden-mohamed" target="_blank" rel="noopener">linkedin.com/in/alaa-elden-mohamed ↗</a>
+    <a class="dl" href="cv/Alaa-Elden-Mohamed-CV.pdf" target="_blank" rel="noopener" data-cv>↓ Download CV (PDF)</a>
+  </div>
+</section>
+
+<p class="fine">Project images and figures from the linked official and press sources. Ribbon and tool-window images are real screenshots from Revit; AET pages are from its user manual.</p>
+</div>
+
+<script>
+(function(){
+  // CV download via the viewer's save prompt; falls back to opening the PDF
+  [].forEach.call(document.querySelectorAll('[data-cv]'),function(a){a.addEventListener('click',async function(e){
+    e.preventDefault();
+    try{var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+      if(dl){var r=await fetch(a.getAttribute('href'));var b=await r.blob();await dl.save({filename:'Alaa-Elden-Mohamed-Electrical-BIM-Engineer-CV.pdf',data:b});return;}
+    }catch(err){if(err&&err.code==='declined')return;}
+    window.open(a.href,'_blank','noopener');
+  });});
+  // manual downloads
+  [].forEach.call(document.querySelectorAll('[data-file]'),function(a){a.addEventListener('click',async function(e){
+    e.preventDefault();
+    try{var dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
+      if(dl){var r=await fetch(a.getAttribute('href'));var b=await r.blob();await dl.save({filename:a.dataset.file,data:b});return;}
+    }catch(err){if(err&&err.code==='declined')return;}
+    window.open(a.href,'_blank','noopener');
+  });});
+  // hero slideshow
+  var sl=[].slice.call(document.querySelectorAll('.show img')), dots=document.getElementById('dots'), cur=0, timer=null;
+  function go(i){sl[cur].classList.remove('on');cur=i;sl[i].classList.add('on');
+    document.getElementById('st').textContent=sl[i].dataset.t;document.getElementById('sk').textContent=sl[i].dataset.k;document.getElementById('ss').textContent=sl[i].dataset.s;
+    [].forEach.call(dots.children,function(d,j){d.setAttribute('aria-current',String(j===i));});}
+  sl.forEach(function(im,i){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Show '+im.dataset.t);d.setAttribute('aria-current',String(i===0));
+    d.addEventListener('click',function(){go(i);if(timer){clearInterval(timer);timer=null;}});dots.appendChild(d);});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){timer=setInterval(function(){go((cur+1)%sl.length);},5000);}
+  // project filters
+  var btns=[].slice.call(document.querySelectorAll('.filters button'));
+  var cards=[].slice.call(document.querySelectorAll('#grid .card'));
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-c')===f);});
+  });});
+  // tool tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(t){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t);});
+    t.addEventListener('keydown',function(e){
+      var k=e.key, n=null;
+      if(k==='ArrowDown'||k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      if(k==='ArrowUp'||k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();show(n);n.focus();}
+    });
+  });
+})();
+</script>
+
+
+</body>
+</html>
